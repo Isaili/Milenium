@@ -66,7 +66,7 @@ function estaAbiertaHoy() {
 
   if (dia === 5) return minutos >= 8 * 60 && minutos < 17 * 60;
   if (dia === 6) return minutos >= 19 * 60 && minutos < 23 * 60;
-  return minutos >= 20 * 60 && minutos < 23 * 60;
+  return minutos >= 8 * 60 && minutos < 23 * 60;
 }
 
 function App() {

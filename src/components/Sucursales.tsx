@@ -16,7 +16,7 @@ const sucursales: Sucursal[] = [
     id: "copainala",
     nombre: "Farmacia Milenium",
     direccion: "Primera Pte. Nte. 475, Trinidad, 29620 Copainalá, Chis.",
-    horario: "Dom a jue · 20:00–23:00 · Vie · 8:00–17:00 · Sáb · 19:00–23:00",
+    horario: "Dom a jue · 8:00–23:00 · Vie · 8:00–17:00 · Sáb · 19:00–23:00",
     telefono: "961 107 7541",
   },
 ];

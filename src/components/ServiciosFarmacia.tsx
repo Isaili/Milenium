@@ -16,7 +16,7 @@ const servicios = [
   },
   {
     titulo: "Horario de atención",
-    detalle: "Dom a jue · 20:00 a 23:00 · Vie · 8:00 a 17:00 · Sáb · 19:00 a 23:00",
+    detalle: "Dom a jue · 8:00 a 23:00 · Vie · 8:00 a 17:00 · Sáb · 19:00 a 23:00",
     icono: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M12 7v5l3 2",
   },
 ];
