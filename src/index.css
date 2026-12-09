@@ -23,3 +23,111 @@ h2,
     transform: translateY(0);
   }
 }
+
+:root[data-theme="light"] {
+  color: #14151e;
+  background: #fffdf9;
+}
+
+.theme-app,
+.theme-app * {
+  transition-property: background-color, border-color, color;
+  transition-duration: 180ms;
+}
+
+:root[data-theme="light"] .theme-app {
+  background: #fffdf9;
+  color: #14151e;
+}
+
+:root[data-theme="light"] section[aria-label="Servicios de la farmacia"] {
+  border-color: rgba(20, 21, 30, 0.1);
+  background: #fffdf9;
+  color: #14151e;
+}
+
+:root[data-theme="light"] section[aria-label="Servicios de la farmacia"] span {
+  background: #e6eee9;
+  color: #28604d;
+}
+
+:root[data-theme="light"] section[aria-label="Servicios de la farmacia"] p {
+  color: rgba(20, 21, 30, 0.62);
+}
+
+:root[data-theme="light"] #servicios,
+:root[data-theme="light"] #productos,
+:root[data-theme="light"] #catalogo,
+:root[data-theme="light"] #ubicacion,
+:root[data-theme="light"] section[aria-labelledby="titulo-preguntas"] {
+  background: #fffdf9;
+  color: #14151e;
+}
+
+:root[data-theme="light"] #productos p,
+:root[data-theme="light"] #catalogo p,
+:root[data-theme="light"] #ubicacion p,
+:root[data-theme="light"] section[aria-labelledby="titulo-preguntas"] p {
+  color: rgba(20, 21, 30, 0.68);
+}
+
+:root[data-theme="light"] #productos a,
+:root[data-theme="light"] #catalogo button {
+  color: #14151e;
+}
+
+:root[data-theme="light"] #catalogo li {
+  border-color: rgba(20, 21, 30, 0.1);
+  background: #ffffff;
+}
+
+:root[data-theme="light"] #catalogo li p {
+  color: rgba(20, 21, 30, 0.58);
+}
+
+:root[data-theme="light"] #ubicacion {
+  border-top: 1px solid rgba(20, 21, 30, 0.08);
+}
+
+:root[data-theme="light"] #ubicacion [class*="border-white"],
+:root[data-theme="light"] #ubicacion [class*="border-[#a8d7be]"] {
+  border-color: rgba(20, 21, 30, 0.1);
+}
+
+:root[data-theme="light"] #ubicacion [class*="bg-[#20232f]"],
+:root[data-theme="light"] #ubicacion [class*="bg-[#232630]"] {
+  background: #e3ede7;
+  color: #14151e;
+}
+
+:root[data-theme="light"] #ubicacion [class*="text-[#f5eee4]"] {
+  color: #14151e;
+}
+
+:root[data-theme="light"] section[aria-labelledby="titulo-preguntas"] {
+  border-top: 1px solid rgba(20, 21, 30, 0.08);
+}
+
+:root[data-theme="light"] section[aria-labelledby="titulo-preguntas"] [class*="divide-white"] {
+  border-color: rgba(20, 21, 30, 0.12);
+}
+
+.theme-toggle {
+  border-color: rgba(20, 21, 30, 0.18);
+  background: #fffdf9;
+  color: #28604d;
+  box-shadow: 0 8px 24px rgba(20, 21, 30, 0.18);
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  border-color: rgba(168, 215, 190, 0.25);
+  background: #20232f;
+  color: #a8d7be;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-app,
+  .theme-app * {
+    transition-duration: 0.01ms;
+  }
+}

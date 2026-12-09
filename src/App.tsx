@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import CatalogoCategorias from "./components/CatalogoCategorias";
 import ProductosDestacados from "./components/ProductosDestacados";
 import ServiciosFarmacia from "./components/ServiciosFarmacia";
@@ -69,11 +70,51 @@ function estaAbiertaHoy() {
   return minutos >= 8 * 60 && minutos < 23 * 60;
 }
 
+type Tema = "claro" | "oscuro";
+
+function temaAutomatico(): Tema {
+  const partes = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Mexico_City",
+    hour: "numeric",
+    hourCycle: "h23",
+  }).formatToParts(new Date());
+  const hora = Number(partes.find((parte) => parte.type === "hour")?.value ?? 0);
+  return hora >= 18 ? "oscuro" : "claro";
+}
+
 function App() {
   const abierta = estaAbiertaHoy();
+  const [tema, setTema] = useState<Tema>(() => {
+    const guardado = localStorage.getItem("farmacia-milenium-tema") as Tema | null;
+    return guardado === "claro" || guardado === "oscuro" ? guardado : temaAutomatico();
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = tema;
+  }, [tema]);
+
+  useEffect(() => {
+    const intervalo = window.setInterval(() => {
+      if (!localStorage.getItem("farmacia-milenium-tema")) {
+        setTema(temaAutomatico());
+      }
+    }, 60_000);
+    return () => window.clearInterval(intervalo);
+  }, []);
+
+  const alternarTema = () => {
+    const siguiente = tema === "claro" ? "oscuro" : "claro";
+    localStorage.setItem("farmacia-milenium-tema", siguiente);
+    setTema(siguiente);
+  };
+
+  const restablecerAutomatico = () => {
+    localStorage.removeItem("farmacia-milenium-tema");
+    setTema(temaAutomatico());
+  };
 
   return (
-    <>
+    <div className="theme-app">
       <aside
         aria-label="Pedidos y ayuda"
         className="bg-[#14151e] text-sm text-white"
@@ -296,6 +337,26 @@ function App() {
         </div>
       </footer>
 
+      <button
+        type="button"
+        onClick={alternarTema}
+        onDoubleClick={restablecerAutomatico}
+        aria-label={tema === "claro" ? "Activar modo oscuro" : "Activar modo claro"}
+        title={tema === "claro" ? "Modo oscuro · doble clic para automático" : "Modo claro · doble clic para automático"}
+        className="theme-toggle fixed bottom-20 right-4 z-50 grid h-12 w-12 place-items-center rounded-full border transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        {tema === "claro" ? (
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" />
+          </svg>
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+          </svg>
+        )}
+      </button>
+
       <a
         href="https://wa.me/529611077541?text=Hola%2C%20quiero%20consultar%20disponibilidad%20de%20un%20producto."
         target="_blank"
@@ -309,7 +370,7 @@ function App() {
         </svg>
       </a>
 
-    </>
+    </div>
   );
 }
 
