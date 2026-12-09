@@ -3,9 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const farmatodo = "https://gruporfp.vtexassets.com/arquivos/ids";
 const therbal = "https://cdn.shopify.com/s/files/1/0504/5210/3324";
 
-// Número real de la farmacia (código de país + número, sin + ni espacios)
-const WHATSAPP = "520000000000";
 const INTERVALO_MS = 5000;
+const WHATSAPP = "529611077541";
 
 type Producto = {
   nombre: string;
@@ -31,10 +30,6 @@ const POR_DIAPOSITIVA = 2;
 const diapositivas: Producto[][] = Array.from(
   { length: Math.ceil(populares.length / POR_DIAPOSITIVA) },
   (_, i) => populares.slice(i * POR_DIAPOSITIVA, i * POR_DIAPOSITIVA + POR_DIAPOSITIVA)
-);
-
-const mensajeGeneral = encodeURIComponent(
-  "Hola, quiero consultar si tienen un producto en existencia."
 );
 
 /* Si la imagen falla, muestra un ícono en vez del cuadro roto */
@@ -227,7 +222,7 @@ export default function ProductosDestacados() {
               tenemos.
             </p>
             <a
-              href={`https://wa.me/${WHATSAPP}?text=${mensajeGeneral}`}
+              href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero consultar disponibilidad de un producto.")}`}
               target="_blank"
               rel="noreferrer"
               className="mt-8 inline-flex items-center rounded-full bg-[#14151e] px-6 py-3
@@ -235,7 +230,7 @@ export default function ProductosDestacados() {
                          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
                          focus-visible:outline-[#2f9e74]"
             >
-              Preguntar por WhatsApp
+              Consultar por WhatsApp
             </a>
           </div>
 

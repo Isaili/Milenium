@@ -5,27 +5,19 @@ type Sucursal = {
   nombre: string;
   direccion: string;
   horario: string;
-  telefono: string;
+  telefono?: string;
   // Opcional: pega aquí el src del iframe de Google Maps (Compartir > Incorporar un mapa)
   // para que el pin quede exacto. Si lo dejas vacío, se busca por la dirección.
   mapaSrc?: string;
 };
 
-// Cambia estos datos por los reales de cada sucursal
 const sucursales: Sucursal[] = [
   {
-    id: "centro",
-    nombre: "Sucursal Centro",
-    direccion: "Av. Principal 123, Colonia Centro",
-    horario: "Lun a sáb · 9:00 a 20:00",
-    telefono: "55 0000 0000",
-  },
-  {
-    id: "norte",
-    nombre: "Sucursal Norte",
-    direccion: "Calle Secundaria 456, Colonia Norte",
-    horario: "Lun a sáb · 9:00 a 20:00",
-    telefono: "55 0000 0001",
+    id: "copainala",
+    nombre: "Farmacia Milenium",
+    direccion: "Primera Pte. Nte. 475, Trinidad, 29620 Copainalá, Chis.",
+    horario: "Dom a jue · 20:00–23:00 · Vie · 8:00–17:00 · Sáb · 19:00–23:00",
+    telefono: "961 107 7541",
   },
 ];
 
@@ -119,14 +111,16 @@ export default function Ubicacion() {
               {activa.direccion}
             </p>
             <p className="mt-1 text-[15px] text-[#14151e]/75">{activa.horario}</p>
-            <a
-              href={`tel:${activa.telefono.replace(/\D/g, "")}`}
-              className="mt-1 inline-block text-[15px] font-medium underline-offset-4 hover:underline
-                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-                         focus-visible:outline-[#2f9e74]"
-            >
-              {activa.telefono}
-            </a>
+            {activa.telefono && (
+              <a
+                href={`tel:${activa.telefono.replace(/\D/g, "")}`}
+                className="mt-1 inline-block text-[15px] font-medium underline-offset-4 hover:underline
+                           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+                           focus-visible:outline-[#2f9e74]"
+              >
+                {activa.telefono}
+              </a>
+            )}
 
             <a
               href={rutaDe(activa)}

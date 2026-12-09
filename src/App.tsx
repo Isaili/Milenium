@@ -59,8 +59,18 @@ export const categorias = [
 ];
 
 
+function estaAbiertaHoy() {
+  const ahora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Mexico_City" }));
+  const dia = ahora.getDay();
+  const minutos = ahora.getHours() * 60 + ahora.getMinutes();
+
+  if (dia === 5) return minutos >= 8 * 60 && minutos < 17 * 60;
+  if (dia === 6) return minutos >= 19 * 60 && minutos < 23 * 60;
+  return minutos >= 20 * 60 && minutos < 23 * 60;
+}
+
 function App() {
-  const telefono = "55 0000 0000"; // Reemplaza con el número de tu sucursal
+  const abierta = estaAbiertaHoy();
 
   return (
     <>
@@ -87,49 +97,59 @@ function App() {
           </p>
 
           <a
-            href={`tel:+52${telefono.replace(/\s/g, "")}`}
+            href="https://wa.me/529611077541?text=Hola%2C%20quiero%20consultar%20disponibilidad%20de%20un%20producto."
+            target="_blank"
+            rel="noreferrer"
             className="w-fit font-semibold hover:underline focus-visible:underline"
           >
-            ¿Necesitas ayuda? {telefono}
+            WhatsApp · 961 107 7541
           </a>
         </div>
       </aside>
 
-      <div className="relative bg-[#14151e]">
+      <div id="inicio" className="relative bg-[#14151e]">
         <header className="relative z-10 px-5 py-4
              bg-[linear-gradient(to_bottom,#14151e80_0%,#14151e80_50%,#14151e00_100%)]
              xl:absolute xl:inset-x-0 xl:top-0">
           <div className="mx-auto flex max-w-5xl items-center gap-6
                motion-safe:animate-[menu-entrada_450ms_ease-out_both]">
-            <div
-              aria-hidden="true"
-              className="hidden h-px flex-1 bg-[linear-gradient(to_right,transparent,#e7d5b859)] xl:block"
-            />
+            <a href="#inicio" aria-label="Ir al inicio" className="shrink-0">
+              <img
+                src="/logo-farmacia-milenium.svg"
+                alt="Farmacia Milenium"
+                className="h-11 w-auto rounded-md object-contain sm:h-14"
+              />
+            </a>
 
             <ul
               aria-label="Menú principal"
               className="mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2
                  text-xs font-medium text-[#f5eee4] sm:gap-x-8 sm:text-sm"
             >
-              <li className="font-semibold">Inicio</li>
-              <li>Productos</li>
-              <li>Servicios</li>
-              <li>Ubicación</li>
+              <li><a href="#inicio" className="font-semibold hover:text-emerald-200">Inicio</a></li>
+              <li><a href="#productos" className="hover:text-emerald-200">Productos</a></li>
+              <li><a href="#servicios" className="hover:text-emerald-200">Servicios</a></li>
+              <li><a href="#ubicacion" className="hover:text-emerald-200">Ubicación</a></li>
               <li className="border-l border-white/20 pl-4 font-semibold text-emerald-200">
-                WhatsApp
+                <a href="https://wa.me/529611077541" target="_blank" rel="noreferrer">WhatsApp</a>
               </li>
             </ul>
 
-            <div
-              aria-hidden="true"
-              className="hidden h-px flex-1 bg-[linear-gradient(to_left,transparent,#e7d5b859)] xl:block"
-            />
+            <span
+              className={`hidden shrink-0 rounded-full border px-3 py-2 text-xs font-semibold xl:block ${
+                abierta
+                  ? "border-emerald-300/50 bg-emerald-300/10 text-emerald-100"
+                  : "border-white/20 bg-black/20 text-white/80"
+              }`}
+            >
+              {abierta ? "Abierta ahora" : "Cerrada ahora"}
+            </span>
           </div>
         </header>
 
         <img
           src="./portada3.png"
-          alt="Fachada de Farmacia Milenum"
+          alt="Fachada de Farmacia Milenium"
           className="block h-auto w-full"
         />
         <div
@@ -153,18 +173,141 @@ function App() {
           </h1>
 
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-200 sm:text-base">
-            Conoce nuestros productos, servicios y la ubicación de la sucursal.
+            Atención cercana en Copainalá, Chiapas. Encuentra medicamentos, productos naturales y artículos de cuidado diario.
           </p>
         </section>
       </div>
 
 
-    <ServiciosFarmacia />
+      <ServiciosFarmacia />
+
+      <section id="servicios" aria-labelledby="titulo-servicios" className="bg-[#e8f0eb] text-[#14151e]">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#28604d]">Atención para tu día</p>
+            <h2 id="titulo-servicios" className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Lo que necesitas, con un trato cercano
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Consulta antes de venir", "Confirma disponibilidad y solicita orientación sobre los productos que necesitas."],
+              ["Aparta por WhatsApp", "Escribe el producto que buscas y acuerda su recogida directamente en la sucursal."],
+              ["Cuidado familiar", "Medicamentos, higiene, bienestar natural y artículos de uso cotidiano."],
+              ["Pago en sucursal", "Realiza tu pago en efectivo o tarjeta al recoger tu pedido."],
+              ["Consulta el horario", "Revisa la atención especial de domingo a sábado antes de salir."],
+              ["Ubicación clara", "Llega a Primera Pte. Nte. 475 con indicaciones directas de Google Maps."],
+            ].map(([titulo, detalle]) => (
+              <article key={titulo} className="border-t border-[#28604d]/30 pt-5">
+                <h3 className="text-lg font-semibold">{titulo}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#14151e]/70">{detalle}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ProductosDestacados />
       <CatalogoCategorias categorias={categorias} />
+
+      <section aria-label="Visita la farmacia" className="bg-[#28604d] text-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-emerald-100">Farmacia Milenium</p>
+            <h2 className="mt-2 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Estamos en el corazón de Copainalá
+            </h2>
+            <p className="mt-3 text-sm text-white/75">Primera Pte. Nte. 475, Trinidad, 29620 Copainalá, Chiapas.</p>
+          </div>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Primera%20Pte.%20Nte.%20475%2C%20Trinidad%2C%2029620%20Copainal%C3%A1%2C%20Chis."
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#28604d] transition-colors hover:bg-[#f1f5f2]"
+          >
+            Abrir indicaciones
+          </a>
+        </div>
+      </section>
+
       <Sucursales />
 
-      
+      <section aria-labelledby="titulo-preguntas" className="bg-[#fffdf9] text-[#14151e]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="text-sm font-semibold text-[#28604d]">Dudas frecuentes</p>
+            <h2 id="titulo-preguntas" className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Antes de venir
+            </h2>
+          </div>
+
+          <div className="divide-y divide-[#14151e]/15 border-y border-[#14151e]/15">
+            {[
+              ["¿Cómo confirmo si hay existencias?", "Escribe al 961 107 7541 por WhatsApp con el nombre del producto y la presentación que necesitas."],
+              ["¿Puedo apartar un producto?", "Sí puedes consultar disponibilidad y acordar una recogida en sucursal por WhatsApp."],
+              ["¿Qué métodos de pago aceptan?", "Aceptamos efectivo y tarjeta. Confirma el método al hacer tu consulta."],
+              ["¿Dónde están ubicados?", "En Primera Pte. Nte. 475, Trinidad, 29620 Copainalá, Chiapas."],
+            ].map(([pregunta, respuesta]) => (
+              <details key={pregunta} className="group py-1">
+                <summary className="cursor-pointer list-none py-5 pr-8 text-base font-semibold marker:hidden">
+                  {pregunta}
+                  <span className="float-right text-xl leading-5 group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p className="max-w-2xl pb-5 pr-8 text-sm leading-relaxed text-[#14151e]/70">{respuesta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-[#14151e]/10 bg-[#e8f0eb] text-[#14151e]">
+        <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+          <p className="text-sm leading-relaxed">
+            <strong>Uso responsable:</strong> los medicamentos deben utilizarse conforme a su etiqueta o indicación profesional. Consulta a tu médico o farmacéutico ante dudas, reacciones o enfermedades persistentes.
+          </p>
+        </div>
+      </section>
+
+      <footer className="bg-[#14151e] text-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <img src="/logo-farmacia-milenium.svg" alt="Farmacia Milenium" className="h-14 w-auto rounded-md" />
+            <p className="mt-4 text-sm text-white/65">Primera Pte. Nte. 475, Trinidad, Copainalá, Chiapas.</p>
+          </div>
+          <div className="flex flex-wrap gap-3 text-sm font-semibold">
+            <a href="tel:9611077541" className="border-b border-white/30 pb-1">Llamar</a>
+            <a href="https://wa.me/529611077541" target="_blank" rel="noreferrer" className="border-b border-white/30 pb-1">WhatsApp</a>
+            <a href="#ubicacion" className="border-b border-white/30 pb-1">Cómo llegar</a>
+          </div>
+        </div>
+        <div className="border-t border-white/10">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-1 px-5 py-4 text-center text-xs text-white/60 sm:flex-row sm:gap-2 sm:px-8">
+            <span>Desarrollado por</span>
+            <a
+              href="https://isaili.github.io/CODEX_SOFTVA/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-[#c4a7ff] underline decoration-[#c4a7ff]/50 underline-offset-4 hover:text-[#d8c8ff]"
+            >
+              Softvana
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      <a
+        href="https://wa.me/529611077541?text=Hola%2C%20quiero%20consultar%20disponibilidad%20de%20un%20producto."
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Consultar por WhatsApp"
+        className="fixed bottom-4 right-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#28604d] text-white shadow-[0_8px_24px_rgba(20,21,30,0.28)] transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#28604d]"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.44L3 21l2.06-5.4A8.5 8.5 0 1 1 21 11.5Z" />
+          <path d="M8.5 8.5c.5 3 2.5 5 5.5 6l1.5-1.5" />
+        </svg>
+      </a>
 
     </>
   );
