@@ -40,7 +40,7 @@ export default function Ubicacion() {
     <section
       id="ubicacion"
       aria-labelledby="titulo-ubicacion"
-      className="bg-[#fcfaf6] text-[#14151e]"
+      className="bg-[#14151e] text-[#f5eee4]"
     >
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         {/* Título + selector de sucursal */}
@@ -52,7 +52,7 @@ export default function Ubicacion() {
             >
               Encuentra tu sucursal
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#14151e]/70 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[#f5eee4]/65 sm:text-lg">
               Visítanos, estamos cerca de ti.
             </p>
           </div>
@@ -77,7 +77,7 @@ export default function Ubicacion() {
                                 ${
                                   activo
                                     ? "bg-[#14151e] text-white"
-                                    : "bg-[#14151e]/[0.06] hover:bg-[#14151e]/[0.12]"
+                                    : "bg-white/[0.07] text-[#f5eee4] hover:bg-white/[0.12]"
                                 }`}
                   >
                     {s.nombre}
@@ -90,7 +90,7 @@ export default function Ubicacion() {
 
         {/* Mapa grande con tarjeta de datos encima */}
         <div className="relative mt-8">
-          <div className="h-[24rem] overflow-hidden rounded-3xl bg-[#e3ede7] sm:h-[32rem]">
+          <div className="h-[24rem] overflow-hidden rounded-3xl border border-white/10 bg-[#232630] sm:h-[32rem]">
             <iframe
               key={activa.id}
               title={`Mapa de ${activa.nombre}`}
@@ -103,14 +103,14 @@ export default function Ubicacion() {
           </div>
 
           <div
-            className="mt-3 rounded-3xl bg-[#e3ede7] p-5 sm:absolute sm:bottom-6 sm:left-6
+            className="mt-3 rounded-3xl border border-[#a8d7be]/20 bg-[#20232f] p-5 text-[#f5eee4] sm:absolute sm:bottom-6 sm:left-6
                        sm:mt-0 sm:w-80 sm:p-6"
           >
             <h3 className="text-xl font-semibold tracking-tight">{activa.nombre}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-[#14151e]/75">
+            <p className="mt-2 text-[15px] leading-relaxed text-[#f5eee4]/70">
               {activa.direccion}
             </p>
-            <p className="mt-1 text-[15px] text-[#14151e]/75">{activa.horario}</p>
+            <p className="mt-1 text-[15px] text-[#f5eee4]/65">{activa.horario}</p>
             {activa.telefono && (
               <a
                 href={`tel:${activa.telefono.replace(/\D/g, "")}`}

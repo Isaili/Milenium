@@ -173,7 +173,7 @@ function Carrusel() {
               aria-current={i === actual}
               className={`h-2.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2
                           focus-visible:outline-offset-2 focus-visible:outline-[#2f9e74]
-                          ${i === actual ? "w-8 bg-[#14151e]" : "w-2.5 bg-[#14151e]/25 hover:bg-[#14151e]/45"}`}
+                          ${i === actual ? "w-8 bg-[#a8d7be]" : "w-2.5 bg-white/25 hover:bg-white/45"}`}
             />
           ))}
         </div>
@@ -185,8 +185,8 @@ function Carrusel() {
               type="button"
               onClick={() => ir(actual + (d === "izq" ? -1 : 1))}
               aria-label={d === "izq" ? "Anterior" : "Siguiente"}
-              className="grid h-11 w-11 place-items-center rounded-full border border-[#14151e]/20
-                         text-[#14151e] transition-colors hover:bg-[#14151e] hover:text-white
+              className="grid h-11 w-11 place-items-center rounded-full border border-white/20
+                         text-[#f5eee4] transition-colors hover:bg-[#a8d7be] hover:text-[#14151e]
                          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
                          focus-visible:outline-[#2f9e74]"
             >
@@ -204,7 +204,7 @@ export default function ProductosDestacados() {
     <section
       id="productos"
       aria-labelledby="titulo-productos"
-      className="bg-[#fcfaf6] text-[#14151e]"
+      className="bg-[#14151e] text-[#f5eee4]"
     >
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         {/* Carrusel de populares */}
@@ -216,7 +216,7 @@ export default function ProductosDestacados() {
             >
               Lo que más se llevan nuestros vecinos
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[#14151e]/70 sm:text-lg">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[#f5eee4]/65 sm:text-lg">
               Medicamentos de uso diario e infusiones naturales, siempre a la
               mano. Si no ves el que buscas, escríbenos y te confirmamos si lo
               tenemos.
@@ -225,8 +225,8 @@ export default function ProductosDestacados() {
               href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero consultar disponibilidad de un producto.")}`}
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-flex items-center rounded-full bg-[#14151e] px-6 py-3
-                         text-base font-medium text-white transition-colors hover:bg-[#2a2c3d]
+              className="mt-8 inline-flex items-center rounded-full bg-[#a8d7be] px-6 py-3
+                         text-base font-semibold text-[#14151e] transition-colors hover:bg-[#c3e8d2]
                          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
                          focus-visible:outline-[#2f9e74]"
             >

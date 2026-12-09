@@ -181,10 +181,10 @@ function App() {
 
       <ServiciosFarmacia />
 
-      <section id="servicios" aria-labelledby="titulo-servicios" className="bg-[#e8f0eb] text-[#14151e]">
+      <section id="servicios" aria-labelledby="titulo-servicios" className="bg-[#1d202a] text-[#f5eee4]">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#28604d]">Atención para tu día</p>
+            <p className="text-sm font-semibold text-[#a8d7be]">Atención para tu día</p>
             <h2 id="titulo-servicios" className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
               Lo que necesitas, con un trato cercano
             </h2>
@@ -199,9 +199,9 @@ function App() {
               ["Consulta el horario", "Revisa la atención especial de domingo a sábado antes de salir."],
               ["Ubicación clara", "Llega a Primera Pte. Nte. 475 con indicaciones directas de Google Maps."],
             ].map(([titulo, detalle]) => (
-              <article key={titulo} className="border-t border-[#28604d]/30 pt-5">
+              <article key={titulo} className="border-t border-[#a8d7be]/25 pt-5">
                 <h3 className="text-lg font-semibold">{titulo}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#14151e]/70">{detalle}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#f5eee4]/65">{detalle}</p>
               </article>
             ))}
           </div>
@@ -211,7 +211,7 @@ function App() {
       <ProductosDestacados />
       <CatalogoCategorias categorias={categorias} />
 
-      <section aria-label="Visita la farmacia" className="bg-[#28604d] text-white">
+      <section aria-label="Visita la farmacia" className="border-y border-[#a8d7be]/15 bg-[#28604d] text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-sm font-semibold text-emerald-100">Farmacia Milenium</p>
@@ -233,16 +233,16 @@ function App() {
 
       <Sucursales />
 
-      <section aria-labelledby="titulo-preguntas" className="bg-[#fffdf9] text-[#14151e]">
+      <section aria-labelledby="titulo-preguntas" className="bg-[#1d202a] text-[#f5eee4]">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-sm font-semibold text-[#28604d]">Dudas frecuentes</p>
+            <p className="text-sm font-semibold text-[#a8d7be]">Dudas frecuentes</p>
             <h2 id="titulo-preguntas" className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
               Antes de venir
             </h2>
           </div>
 
-          <div className="divide-y divide-[#14151e]/15 border-y border-[#14151e]/15">
+          <div className="divide-y divide-white/10 border-y border-white/10">
             {[
               ["¿Cómo confirmo si hay existencias?", "Escribe al 961 107 7541 por WhatsApp con el nombre del producto y la presentación que necesitas."],
               ["¿Puedo apartar un producto?", "Sí puedes consultar disponibilidad y acordar una recogida en sucursal por WhatsApp."],
@@ -254,14 +254,14 @@ function App() {
                   {pregunta}
                   <span className="float-right text-xl leading-5 group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
-                <p className="max-w-2xl pb-5 pr-8 text-sm leading-relaxed text-[#14151e]/70">{respuesta}</p>
+                <p className="max-w-2xl pb-5 pr-8 text-sm leading-relaxed text-[#f5eee4]/60">{respuesta}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-[#14151e]/10 bg-[#e8f0eb] text-[#14151e]">
+      <section className="border-t border-[#a8d7be]/15 bg-[#14151e] text-[#f5eee4]">
         <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
           <p className="text-sm leading-relaxed">
             <strong>Uso responsable:</strong> los medicamentos deben utilizarse conforme a su etiqueta o indicación profesional. Consulta a tu médico o farmacéutico ante dudas, reacciones o enfermedades persistentes.

@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+:root {
+  font-family: "Aptos", "Trebuchet MS", sans-serif;
+  color: #f5eee4;
+  background: #14151e;
+}
+
+h1,
+h2,
+.logo-display {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
 @keyframes menu-entrada {
   from {
     opacity: 0;

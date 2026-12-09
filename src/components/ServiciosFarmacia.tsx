@@ -25,14 +25,14 @@ export default function ServiciosFarmacia() {
   return (
     <section
       aria-label="Servicios de la farmacia"
-      className="border-b border-[#14151e]/10 bg-[#fffdf9] text-[#14151e] py-15"
+      className="border-b border-white/10 bg-[#14151e] text-[#f5eee4] py-15"
     >
       <ul className="mx-auto grid max-w-5xl gap-x-7 gap-y-6 px-5 py-7
                      sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:py-8">
         {servicios.map(({ titulo, detalle, icono }) => (
           <li key={titulo} className="flex items-start gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center
-                             rounded-full bg-[#e6eee9] text-[#28604d]">
+                             rounded-full bg-[#28604d] text-[#dcece4]">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -49,7 +49,7 @@ export default function ServiciosFarmacia() {
 
             <div>
               <h2 className="text-sm font-semibold leading-5">{titulo}</h2>
-              <p className="mt-1 text-xs leading-relaxed text-stone-600">
+              <p className="mt-1 text-xs leading-relaxed text-[#f5eee4]/60">
                 {detalle}
               </p>
             </div>
