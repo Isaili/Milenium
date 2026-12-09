@@ -71,6 +71,7 @@ function estaAbiertaHoy() {
 }
 
 type Tema = "claro" | "oscuro";
+const CLAVE_TEMA = "farmacia-milenium-tema";
 
 function temaAutomatico(): Tema {
   const partes = new Intl.DateTimeFormat("en-US", {
@@ -82,20 +83,29 @@ function temaAutomatico(): Tema {
   return hora >= 18 ? "oscuro" : "claro";
 }
 
+function leerTemaGuardado(): Tema | null {
+  const guardado = localStorage.getItem(CLAVE_TEMA);
+  if (guardado === "claro" || guardado === "oscuro") return guardado;
+  if (guardado === "light") return "claro";
+  if (guardado === "dark") return "oscuro";
+  return null;
+}
+
 function App() {
   const abierta = estaAbiertaHoy();
   const [tema, setTema] = useState<Tema>(() => {
-    const guardado = localStorage.getItem("farmacia-milenium-tema") as Tema | null;
-    return guardado === "claro" || guardado === "oscuro" ? guardado : temaAutomatico();
+    return leerTemaGuardado() ?? temaAutomatico();
   });
 
   useEffect(() => {
     document.documentElement.dataset.theme = tema;
+    const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    metaThemeColor?.setAttribute("content", tema === "claro" ? "#fffdf9" : "#14151e");
   }, [tema]);
 
   useEffect(() => {
     const intervalo = window.setInterval(() => {
-      if (!localStorage.getItem("farmacia-milenium-tema")) {
+      if (!leerTemaGuardado()) {
         setTema(temaAutomatico());
       }
     }, 60_000);
@@ -103,13 +113,16 @@ function App() {
   }, []);
 
   const alternarTema = () => {
-    const siguiente = tema === "claro" ? "oscuro" : "claro";
-    localStorage.setItem("farmacia-milenium-tema", siguiente);
-    setTema(siguiente);
+    setTema((temaActual) => {
+      const siguiente = temaActual === "claro" ? "oscuro" : "claro";
+      localStorage.setItem(CLAVE_TEMA, siguiente);
+      document.documentElement.dataset.theme = siguiente;
+      return siguiente;
+    });
   };
 
   const restablecerAutomatico = () => {
-    localStorage.removeItem("farmacia-milenium-tema");
+    localStorage.removeItem(CLAVE_TEMA);
     setTema(temaAutomatico());
   };
 
@@ -342,6 +355,7 @@ function App() {
         onClick={alternarTema}
         onDoubleClick={restablecerAutomatico}
         aria-label={tema === "claro" ? "Activar modo oscuro" : "Activar modo claro"}
+        aria-pressed={tema === "claro"}
         title={tema === "claro" ? "Modo oscuro · doble clic para automático" : "Modo claro · doble clic para automático"}
         className="theme-toggle fixed bottom-20 right-4 z-50 grid h-12 w-12 place-items-center rounded-full border transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2"
       >
